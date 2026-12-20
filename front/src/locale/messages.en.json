@@ -1,0 +1,20 @@
+{
+  "locale": "en",
+  "translations": {
+    "underConstruction.pageTitle": "Rumo — under construction",
+    "underConstruction.badge": "Under construction",
+    "underConstruction.title": " Good jobs come to you. The decision stays yours. ",
+    "underConstruction.lead": " Rumo is a job radar: it collects postings from public sources, compares each one with your profile and lets you know when a good match shows up, with the score, the reasons and what is missing. It prepares; you are the one who applies. ",
+    "underConstruction.stagesTitle": " Step by step ",
+    "underConstruction.footer": " Study project by Brendhon Moreira. Open source on {$START_LINK}GitHub{$CLOSE_LINK}, MIT license. ",
+    "stage.status.inProgress": "In progress",
+    "stage.status.planned": "Planned",
+    "stage.foundation.title": "Foundation",
+    "stage.foundation.description": "Infrastructure, automated deploys and the development process.",
+    "stage.firstCollection.title": "First collection",
+    "stage.firstCollection.description": "Postings from one public source, without duplicates, listed here.",
+    "stage.aiEvaluation.title": "AI evaluation",
+    "stage.aiEvaluation.description": "A score and the gaps for each posting, citing the part of your profile behind them.",
+    "underConstruction.metaDescription": "Rumo is a job radar: it compares each posting with your profile and lets you know when a good one shows up. A study project under construction."
+  }
+}

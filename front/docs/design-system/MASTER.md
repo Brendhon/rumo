@@ -37,6 +37,8 @@ Use sempre o token semântico (`--color-*`); as primitivas (`--rumo-*`) só exis
 | `--color-highlight` / `-soft` | aprovada |
 | `--color-neutral` / `-soft` | descartada, nota baixa, estados encerrados sem erro |
 
+No Angular, as classes do Tailwind têm os mesmos nomes dos tokens, sem o prefixo `--color-` (`bg-bg-surface`, `text-text-secondary`, `text-warning`, `bg-warning-soft`); o `front/src/styles.css` liga cada classe ao token e remove a paleta padrão do Tailwind, então cor fora do design system não existe. Raios, fontes, tamanhos de texto e entrelinhas seguem a mesma ligação.
+
 Regras:
 - **O acento nunca é cor de status.** Na deuteranopia, o índigo do acento fica perto do azul de `info`; status usa só os tokens de status.
 - **Botão de acento sempre com texto escuro** (`--color-accent-foreground`); texto branco sobre o acento reprova o contraste.
@@ -91,6 +93,8 @@ Linha adicionada: `--color-diff-added` com fundo `--color-diff-added-soft` e pre
 Componentes em Angular, próprios do Rumo (os do Poente são React e não se reaproveitam). Componente reutilizável entre funcionalidades vai para a pasta compartilhada do app; o que só uma funcionalidade usa fica nela até ser preciso em outra. Componente com teclado, foco preso, ARIA ou camadas difíceis de acertar à mão (diálogo, gaveta, menu, tooltip, abas) usa as primitivas do Angular CDK em vez de implementação própria.
 
 ## 5. Invariantes de UX e acessibilidade
+
+- **Idiomas:** todo texto visível (inclusive `aria-label`, `title`, `alt` e o `<meta name="description">`) é marcado para tradução com ID fixo e tem versão em pt-BR e inglês (ADR 0008). Nunca monte frase concatenando pedaços traduzidos: a ordem das palavras muda entre idiomas; use uma mensagem só com marcadores. Datas, números e moedas formatados pelo idioma ativo (pipes `date`, `number`, `currency`), nunca à mão. O layout aguenta textos mais longos: o inglês costuma ser mais curto que o português, outros idiomas não.
 
 Confira toda mudança de interface antes da skill `browser-check`:
 

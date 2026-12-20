@@ -1,0 +1,35 @@
+/* Faint chart graticule and a soft indigo glow: decoration only. */
+.chart {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    radial-gradient(60rem 30rem at 85% -10%, var(--color-accent-soft), transparent 70%),
+    linear-gradient(var(--color-border-subtle) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-border-subtle) 1px, transparent 1px);
+  background-size:
+    auto,
+    var(--space-16) var(--space-16),
+    var(--space-16) var(--space-16);
+  mask-image: radial-gradient(ellipse at 70% 20%, black 20%, transparent 75%);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-normal);
+  white-space: nowrap;
+}
+
+.badge::before {
+  content: '';
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-full);
+  background: currentColor;
+}

@@ -1,0 +1,20 @@
+{
+  "locale": "pt-BR",
+  "translations": {
+    "underConstruction.pageTitle": "Rumo — em construção",
+    "underConstruction.badge": "Em construção",
+    "underConstruction.title": " As vagas boas chegam até você. A decisão continua sua. ",
+    "underConstruction.lead": " O Rumo é um radar de vagas: coleta vagas de fontes públicas, compara cada uma com o seu perfil e avisa quando aparece uma que combina, com a nota, o motivo e o que falta. Ele prepara; quem se candidata é você. ",
+    "underConstruction.stagesTitle": " Por etapas ",
+    "underConstruction.footer": " Projeto de estudo de Brendhon Moreira. Código aberto no {$START_LINK}GitHub{$CLOSE_LINK}, licença MIT. ",
+    "stage.status.inProgress": "Em andamento",
+    "stage.status.planned": "Planejado",
+    "stage.foundation.title": "Fundação",
+    "stage.foundation.description": "Infraestrutura, deploy automático e processo de desenvolvimento.",
+    "stage.firstCollection.title": "Primeira coleta",
+    "stage.firstCollection.description": "Vagas de uma fonte pública, sem duplicadas, listadas aqui.",
+    "stage.aiEvaluation.title": "Avaliação com IA",
+    "stage.aiEvaluation.description": "Nota e lacunas de cada vaga, citando o trecho do seu perfil.",
+    "underConstruction.metaDescription": "Rumo é um radar de vagas: compara cada vaga com o seu perfil e avisa quando aparece uma boa. Projeto de estudo em construção."
+  }
+}

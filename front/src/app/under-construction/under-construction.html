@@ -1,0 +1,66 @@
+<div class="relative isolate flex min-h-screen flex-col overflow-hidden">
+  <div class="chart" aria-hidden="true"></div>
+
+  <div class="mx-auto flex w-full max-w-reading flex-1 flex-col gap-12 px-4 pt-8 pb-12 md:gap-16 md:pt-12">
+    <header>
+      <span class="inline-flex items-center gap-2 font-display text-xl font-semibold tracking-tight">
+        <svg class="text-accent-text" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" />
+          <path d="M12 4.5 14.2 12 12 19.5 9.8 12Z" fill="currentColor" />
+          <circle cx="12" cy="12" r="1.25" class="fill-bg-canvas" />
+        </svg>
+        Rumo
+      </span>
+    </header>
+
+    <main class="flex flex-col gap-6">
+      <span class="badge self-start bg-warning-soft text-warning" i18n="@@underConstruction.badge">Em construção</span>
+
+      <h1
+        class="font-display text-2xl leading-tight font-semibold tracking-tight text-balance md:text-display"
+        i18n="@@underConstruction.title"
+      >
+        As vagas boas chegam até você. A decisão continua sua.
+      </h1>
+
+      <p class="text-base text-text-secondary" i18n="@@underConstruction.lead">
+        O Rumo é um radar de vagas: coleta vagas de fontes públicas, compara cada uma com o seu perfil e
+        avisa quando aparece uma que combina, com a nota, o motivo e o que falta. Ele prepara; quem se
+        candidata é você.
+      </p>
+
+      <section class="flex flex-col gap-4" aria-labelledby="stages-title">
+        <h2
+          id="stages-title"
+          class="text-xs font-semibold tracking-widest text-text-secondary uppercase"
+          i18n="@@underConstruction.stagesTitle"
+        >
+          Por etapas
+        </h2>
+        <ul class="divide-y divide-border-subtle rounded-lg border border-border-subtle bg-bg-surface">
+          @for (stage of stages; track stage.id) {
+            <li class="flex flex-col items-start gap-2 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <div>
+                <h3 class="text-base leading-tight font-medium">{{ stage.title }}</h3>
+                <p class="text-text-secondary">{{ stage.description }}</p>
+              </div>
+              <span
+                class="badge"
+                [class]="stage.status === 'in-progress' ? 'bg-info-soft text-info' : 'bg-neutral-soft text-neutral'"
+              >
+                {{ statusLabel[stage.status] }}
+              </span>
+            </li>
+          }
+        </ul>
+      </section>
+    </main>
+
+    <footer class="mt-auto border-t border-border-subtle pt-6 text-xs text-text-secondary">
+      <p i18n="@@underConstruction.footer">
+        Projeto de estudo de Brendhon Moreira. Código aberto no
+        <a [href]="repositoryUrl">GitHub</a>, licença MIT.
+      </p>
+    </footer>
+  </div>
+</div>
