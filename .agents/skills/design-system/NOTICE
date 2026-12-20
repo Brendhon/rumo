@@ -1,0 +1,13 @@
+design-system skill
+Copyright (c) 2024 Next Level Builder
+
+Parts of this folder come from the design-system skill of the UI UX Pro Max
+bundle (https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), MIT License
+(see LICENSE in this folder), as installed in the Poente project:
+
+- references/token-architecture.md and references/states-and-variants.md: unmodified.
+- scripts/validate-tokens.cjs: modified for Rumo (also scans .html files and
+  ignores the .angular and coverage folders).
+
+SKILL.md and scripts/check-contrast.cjs were written for Rumo. The slide,
+generator and search parts of the original skill were not copied.

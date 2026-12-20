@@ -30,6 +30,7 @@ Use `./mvnw clean verify` depois de renomear ou apagar classes ou recursos: o `v
 
 ### `front/`, de dentro de `front/`
 Os scripts do `package.json` são a fonte: rode os de teste (sem modo observação), lint (se existir) e build. O build de produção precisa passar, porque é ele que vai para o S3.
+Mudou `front/src/styles/tokens.css`: rode também as verificações da skill [design-system](../design-system/SKILL.md).
 
 ### `infra/`, de dentro da pasta do Terraform tocada
 ```bash
