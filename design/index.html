@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rumo — protótipos</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../front/src/styles/tokens.css" />
+    <link rel="stylesheet" href="assets/base.css" />
+    <style>
+      main {
+        max-width: var(--size-container-prose);
+        margin: 0 auto;
+        padding: var(--space-12) var(--space-4);
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-6);
+      }
+
+      h1 {
+        font-family: var(--font-display);
+        font-size: var(--font-size-2xl);
+      }
+
+      .intro {
+        color: var(--color-text-secondary);
+      }
+
+      ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: var(--space-3);
+      }
+
+      .screen {
+        display: block;
+        padding: var(--space-4);
+        border: 1px solid var(--color-border-subtle);
+        border-radius: var(--radius-lg);
+        background: var(--color-bg-surface);
+        color: var(--color-text-primary);
+        text-decoration: none;
+        transition: border-color var(--duration-fast) var(--ease-standard);
+      }
+
+      .screen:hover {
+        border-color: var(--color-border-strong);
+      }
+
+      .screen strong {
+        display: block;
+        font-size: var(--font-size-base);
+        font-weight: var(--font-weight-medium);
+      }
+
+      .screen span {
+        color: var(--color-text-secondary);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Protótipos do Rumo</h1>
+      <p class="intro">
+        Telas em HTML e CSS puro com os tokens do design system. Referência para a implementação em Angular, fora do
+        deploy.
+      </p>
+      <ul>
+        <li>
+          <a class="screen" href="telas/em-construcao.html">
+            <strong>Em construção</strong>
+            <span>Página pública enquanto o produto não existe.</span>
+          </a>
+        </li>
+      </ul>
+    </main>
+  </body>
+</html>

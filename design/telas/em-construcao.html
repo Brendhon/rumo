@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rumo — em construção</title>
+    <meta
+      name="description"
+      content="Rumo é um radar de vagas: compara cada vaga com o seu perfil e avisa quando aparece uma boa. Projeto de estudo em construção."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../../front/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../assets/base.css" />
+    <style>
+      .page {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        min-height: 100vh;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      /* Faint chart graticule and a soft indigo glow: decoration only. */
+      .chart {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-image:
+          radial-gradient(60rem 30rem at 85% -10%, var(--color-accent-soft), transparent 70%),
+          linear-gradient(var(--color-border-subtle) 1px, transparent 1px),
+          linear-gradient(90deg, var(--color-border-subtle) 1px, transparent 1px);
+        background-size:
+          auto,
+          var(--space-16) var(--space-16),
+          var(--space-16) var(--space-16);
+        mask-image: radial-gradient(ellipse at 70% 20%, black 20%, transparent 75%);
+      }
+
+      .content {
+        width: 100%;
+        max-width: var(--size-container-prose);
+        margin: 0 auto;
+        padding: var(--space-8) var(--space-4) var(--space-12);
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: var(--space-12);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+        color: var(--color-text-primary);
+        font-family: var(--font-display);
+        font-size: var(--font-size-xl);
+        font-weight: var(--font-weight-semibold);
+        letter-spacing: -0.01em;
+      }
+
+      .brand svg {
+        color: var(--color-accent-text);
+      }
+
+      .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-6);
+      }
+
+      .hero h1 {
+        font-family: var(--font-display);
+        font-size: var(--font-size-2xl);
+        font-weight: var(--font-weight-semibold);
+        letter-spacing: -0.015em;
+        text-wrap: balance;
+      }
+
+      .lead {
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-base);
+        line-height: var(--line-height-relaxed);
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+        padding: var(--space-1) var(--space-3);
+        border-radius: var(--radius-full);
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-medium);
+        line-height: var(--line-height-normal);
+        white-space: nowrap;
+      }
+
+      .badge::before {
+        content: "";
+        width: var(--space-2);
+        height: var(--space-2);
+        border-radius: var(--radius-full);
+        background: currentColor;
+      }
+
+      .badge--warning {
+        color: var(--color-warning);
+        background: var(--color-warning-soft);
+      }
+
+      .badge--info {
+        color: var(--color-info);
+        background: var(--color-info-soft);
+      }
+
+      .badge--neutral {
+        color: var(--color-neutral);
+        background: var(--color-neutral-soft);
+      }
+
+      .stages {
+        align-self: stretch;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+      }
+
+      .stages h2 {
+        color: var(--color-text-secondary);
+        font-family: var(--font-sans);
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-semibold);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .stage-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        border: 1px solid var(--color-border-subtle);
+        border-radius: var(--radius-lg);
+        background: var(--color-bg-surface);
+      }
+
+      .stage {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-4);
+        padding: var(--space-4);
+      }
+
+      .stage + .stage {
+        border-top: 1px solid var(--color-border-subtle);
+      }
+
+      .stage h3 {
+        font-size: var(--font-size-base);
+        font-weight: var(--font-weight-medium);
+      }
+
+      .stage p {
+        color: var(--color-text-secondary);
+      }
+
+      .footer {
+        margin-top: auto;
+        padding-top: var(--space-6);
+        border-top: 1px solid var(--color-border-subtle);
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-xs);
+      }
+
+      @media (min-width: 48rem) {
+        .content {
+          padding-top: var(--space-12);
+          gap: var(--space-16);
+        }
+
+        .hero h1 {
+          font-size: var(--font-size-display);
+        }
+      }
+
+      @media (max-width: 30rem) {
+        .stage {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: var(--space-2);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="chart" aria-hidden="true"></div>
+
+      <div class="content">
+        <header>
+          <span class="brand">
+            <!-- Compass rose: drawn for Rumo. -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" />
+              <path d="M12 4.5 14.2 12 12 19.5 9.8 12Z" fill="currentColor" />
+              <circle cx="12" cy="12" r="1.25" fill="var(--color-bg-canvas)" />
+            </svg>
+            Rumo
+          </span>
+        </header>
+
+        <main class="hero">
+          <span class="badge badge--warning">Em construção</span>
+          <h1>As vagas boas chegam até você. A decisão continua sua.</h1>
+          <p class="lead">
+            O Rumo é um radar de vagas: coleta vagas de fontes públicas, compara cada uma com o seu perfil e avisa
+            quando aparece uma que combina, com a nota, o motivo e o que falta. Ele prepara; quem se candidata é você.
+          </p>
+
+          <section class="stages" aria-labelledby="etapas">
+            <h2 id="etapas">Por etapas</h2>
+            <ul class="stage-list">
+              <li class="stage">
+                <div>
+                  <h3>Fundação</h3>
+                  <p>Infraestrutura, deploy automático e processo de desenvolvimento.</p>
+                </div>
+                <span class="badge badge--info">Em andamento</span>
+              </li>
+              <li class="stage">
+                <div>
+                  <h3>Primeira coleta</h3>
+                  <p>Vagas de uma fonte pública, sem duplicadas, listadas aqui.</p>
+                </div>
+                <span class="badge badge--neutral">Planejado</span>
+              </li>
+              <li class="stage">
+                <div>
+                  <h3>Avaliação com IA</h3>
+                  <p>Nota e lacunas de cada vaga, citando o trecho do seu perfil.</p>
+                </div>
+                <span class="badge badge--neutral">Planejado</span>
+              </li>
+            </ul>
+          </section>
+        </main>
+
+        <footer class="footer">
+          <p>
+            Projeto de estudo de Brendhon Moreira. Código aberto no
+            <a href="https://github.com/Brendhon/rumo">GitHub</a>, licença MIT.
+          </p>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

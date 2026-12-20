@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <!-- Rumo mark. Fixed colors: a favicon cannot read CSS variables (indigo-200 on ink-950). -->
+  <circle cx="12" cy="12" r="11.5" fill="#0e1217" />
+  <circle cx="12" cy="12" r="9" stroke="#a9b4ff" stroke-width="1.75" />
+  <path d="M12 5 14.1 12 12 19 9.9 12Z" fill="#a9b4ff" />
+  <circle cx="12" cy="12" r="1.2" fill="#0e1217" />
+</svg>

@@ -79,6 +79,7 @@ Linha adicionada: `--color-diff-added` com fundo `--color-diff-added-soft` e pre
 
 ### Layout, espaçamento e camadas
 - **Ritmo de 4/8px:** só os tokens `--space-*`.
+- **Breakpoints:** `30rem` (celular estreito), `48rem` (tablet), `64rem` (desktop), sempre em `min-width`/`max-width` com esses valores literais: `var(--...)` não funciona dentro de `@media`.
 - **Contêiner do painel:** até `--size-container-app`, com margem lateral `--space-4` no celular e `--space-8` no desktop.
 - **Tabela densa:** linhas de `--size-row-compact` no desktop; no celular, a tabela vira lista de cards e todo controle tem pelo menos `--size-touch-target`.
 - **Raios:** `--radius-md` (inputs e botões), `--radius-lg` (cards e banners), `--radius-xl` (diálogos e gavetas), `--radius-full` (badges e avatares).
