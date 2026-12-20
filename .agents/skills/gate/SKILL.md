@@ -22,10 +22,11 @@ Rode **antes** de dizer que uma tarefa terminou, em **todo** módulo tocado, nã
 
 ### Java (`common/`, `api/`, `workers/`), da raiz do repo
 ```bash
-mvn -B -ntp verify                     # tudo
-mvn -B -ntp -pl common -am verify      # só um módulo e o que ele depende
+./mvnw -B -ntp verify                  # tudo
+./mvnw -B -ntp -pl common -am verify   # só um módulo e o que ele depende
 ```
-Use `clean verify` depois de renomear ou apagar classes ou recursos: o `verify` reaproveita `target/` e pode passar com arquivo que não existe mais.
+Use o `./mvnw`, não um `mvn` instalado: ele baixa a versão do Maven fixada em `.mvn/wrapper/` e confere o checksum. Ele baixa o `.zip` quando há `unzip` e o `.tar.gz` quando não há, e o checksum é do `.zip`: sem `unzip` na máquina, o wrapper recusa rodar.
+Use `./mvnw clean verify` depois de renomear ou apagar classes ou recursos: o `verify` reaproveita `target/` e pode passar com arquivo que não existe mais.
 
 ### `front/`, de dentro de `front/`
 Os scripts do `package.json` são a fonte: rode os de teste (sem modo observação), lint (se existir) e build. O build de produção precisa passar, porque é ele que vai para o S3.

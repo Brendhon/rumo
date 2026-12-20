@@ -1,0 +1,7 @@
+# Normalize line endings; shell scripts must stay LF to run on Linux and in CI.
+* text=auto eol=lf
+mvnw text eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.jpg binary
+*.ico binary
