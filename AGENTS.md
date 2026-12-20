@@ -6,6 +6,7 @@ Radar de vagas: coleta vagas de fontes públicas, compara com o perfil do usuár
 - Conversa, `AGENTS.md`, skills, specs, ADRs e documentos internos: **pt-BR**.
 - Código (nomes, comentários, mensagens de log), commits e nomes de recursos: **inglês**. Commits em Conventional Commits (`feat`, `fix`, `docs`, `chore`...).
 - `README.md` da raiz: bilíngue, inglês primeiro, português logo abaixo. Os `README.md` das pastas: inglês.
+- Interface do produto: pt-BR (origem) e inglês. Todo texto visível ao usuário é traduzível, e tudo o que o Rumo gera para o usuário (Ariadne, Telegram, currículo) sai no idioma escolhido por ele (ADR 0008).
 
 ## Onde fica cada coisa
 | Pasta | Conteúdo |
