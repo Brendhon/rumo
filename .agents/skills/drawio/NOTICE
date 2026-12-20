@@ -1,0 +1,9 @@
+draw.io skill
+Copyright JGraph Ltd (draw.io)
+
+This folder is an unmodified copy of the draw.io skill from
+https://github.com/jgraph/drawio-mcp (plugins/claude-code/skills/drawio),
+plugin version 1.3.3, commit a180a6306781f224fd7108e0c634b9a9d698202b.
+
+Licensed under the Apache License, Version 2.0 (see LICENSE in this folder).
+The rest of the Rumo repository is licensed under MIT.
