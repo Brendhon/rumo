@@ -20,7 +20,7 @@ Public sources → Collection → Deduplication → Profile match (RAG) → Tele
 - 🧠 **Profile match (RAG):** postings are filtered by preferences and compared with the user's profile (pgvector + LLM) to produce a score, reasons, and gaps grounded in the profile excerpt.
 - 📲 **Telegram alert:** good matches arrive with buttons to approve or discard, plus the direct link to apply manually.
 
-## 🚧 Status
+## 📍 Status
 
 We are currently at **Milestone 0 — Foundation**: setting up the AWS account guardrails, repository, harness, CI, AI review, and Terraform/OIDC foundations before writing product features.
 
@@ -69,9 +69,9 @@ Project docs, specs, ADRs, and agent instructions are written in Portuguese; cod
 
 > 🚧 Projeto de estudo, em construção. Nada roda em produção ainda.
 
-Bem-vindo ao **Rumo** — um radar de vagas feito para ajudar você a acompanhar oportunidades relevantes sem o ruído do dia a dia. Ele coleta vagas de APIs e feeds públicos, tira as duplicadas, compara cada vaga com o seu perfil (RAG) e avisa no Telegram quando aparece uma boa, com botões para aprovar ou descartar.
+Boas-vindas ao **Rumo** — um radar de vagas feito para ajudar você a acompanhar oportunidades relevantes sem o ruído do dia a dia. Ele coleta vagas de APIs e feeds públicos, tira as duplicadas, compara cada vaga com o seu perfil (RAG) e avisa no Telegram quando aparece uma boa, com botões para aprovar ou descartar.
 
-O Rumo **nunca se candidata a uma vaga por ninguém**. Ele prepara o material (nota, lacunas, motivo e sugestões de currículo sob medida) e entrega o link — a pessoa decide e envia.
+O Rumo **nunca se candidata a uma vaga por ninguém**. Ele prepara o material (nota, lacunas, motivo e sugestões de currículo sob medida) e entrega o link — você decide e envia.
 
 ## ⚙️ Como funciona
 
@@ -85,7 +85,7 @@ Fontes públicas → Coleta → Deduplicação → Comparação com o perfil (RA
 - 🧠 **Comparação com o perfil (RAG):** as vagas passam por filtro de preferências e são comparadas com o perfil do usuário (pgvector + LLM), gerando nota, motivo e lacunas com o trecho do perfil citado.
 - 📲 **Aviso no Telegram:** as boas combinações chegam com botões para aprovar ou descartar, junto do link direto para a candidatura manual.
 
-## 🚧 Status
+## 📍 Status
 
 Estamos no **marco 0 — Fundação**: preparando as travas da conta AWS, o repositório, o harness, o CI, a revisão por IA e a base de Terraform/OIDC antes das funcionalidades do produto.
 
