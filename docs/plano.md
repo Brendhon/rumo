@@ -141,7 +141,7 @@ Ideia → issue no Linear → spec no repo → implementação por um agente num
    - **Worker local do Linear** (`linear-local-coding-worker`, roda como serviço em segundo plano): o Linear delega a issue e o agente roda **na sua máquina**, com a **assinatura do próprio agente** (Claude Code, Codex e Antigravity reconhecidos). Tem aprovação de mudanças (`confirm`). Diferente das "coding sessions" na nuvem, que gastam créditos de IA e são só dos planos Basic em diante ([changelog](https://linear.app/changelog/2026-06-11-coding-sessions)). Validar no marco 0 com uma issue de teste no plano gratuito.
    - **Segurança:** o texto da issue vira prompt de um agente na sua máquina. Só você escreve issues no workspace; **não** ligar a sincronização de issues do GitHub (repo público: um estranho abriria uma issue que viraria tarefa do agente). Pasta de trabalho do worker restrita ao repo do radar.
 
-   Uso: ciclos de 1 semana, um projeto por marco, issues do tamanho de uma funcionalidade.
+   Uso: um projeto por marco, sem ciclos (desligados em 2026-12-20; dá para ligar depois), issues do tamanho de uma funcionalidade.
 2. **Especificação: GitHub Spec Kit.** `spec.md`, `plan.md` e `tasks.md` por funcionalidade, versionados. Suporta os três: chaves `claude`, `codex` e `agy` (Antigravity), mais `generic`. Um projeto pode ter várias integrações (`specify integration install <chave>`), com uma padrão; combinações não marcadas como seguras pedem `--force` ([integrações](https://github.github.io/spec-kit/integrations/index.html)).
 3. **Instruções agnósticas:** `AGENTS.md` como fonte única, skills em `.agents/skills/` (com symlink `.claude/skills`), como nos outros projetos do autor. Skill oficial do draw.io copiada para o repo (Apache-2.0).
 4. **Implementação:** uma branch/worktree por issue, por dois caminhos (decidido em 2026-12-12):
@@ -183,7 +183,7 @@ Ideia → issue no Linear → spec no repo → implementação por um agente num
 7. **Detecção de drift agendada:** GitHub Actions diário (`schedule`) roda `terraform plan -refresh-only -detailed-exitcode -lock=false` com um papel OIDC somente leitura. Código de saída 2 (houve drift) → abre ou atualiza uma issue no Linear (triagem) e avisa no Telegram, só com a lista de recursos afetados (o repo é público: nunca publicar o plano inteiro nem em issue nem no log). Custo ~0.
 8. **Merge e deploy:** trunk-based, `main` protegida, squash, Conventional Commits, release-please. Deploy por GitHub Actions + OIDC; `terraform apply` com aprovação no ambiente de produção.
 9. **Documentação:** ADRs; diagramas como código (Mermaid no README; `.drawio.svg` para a visão AWS). Gerados pelo CI quando der: DER do Flyway (`tbls`), eventos do AsyncAPI.
-10. **Observação:** CloudWatch (retenção 7 dias), Langfuse para chamadas de IA, placar dos evals por execução, métricas do processo (PRs por agente, comentários de revisão aceitos, retrabalho), retrospectiva curta por ciclo.
+10. **Observação:** CloudWatch (retenção 7 dias), Langfuse para chamadas de IA, placar dos evals por execução, métricas do processo (PRs por agente, comentários de revisão aceitos, retrabalho), retrospectiva curta por marco.
 
 ## 4. Marcos (sem prazo; um de cada vez)
 Cada marco termina com algo funcionando no ar, um ADR ou mais, e material para um post (projeto de estudo, foco em recrutadores).
