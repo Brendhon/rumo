@@ -1,0 +1,140 @@
+/*
+ * Rumo design tokens: the single source of truth for colors, type, spacing, radii, layers and
+ * motion. Imported by the Angular app and by the prototypes in design/ (never copied).
+ * Rules and usage: front/docs/design-system/MASTER.md.
+ *
+ * Layers: primitives (--rumo-*) hold raw values and are used only here;
+ * components and pages use the semantic tokens (--color-*, --space-*, ...).
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* ---------- Primitives: "Carta Noturna" palette ---------- */
+  --rumo-ink-950: #0e1217;
+  --rumo-ink-900: #151b22;
+  --rumo-ink-800: #1d252e;
+  --rumo-mist-100: #e6ecf2;
+  --rumo-mist-400: #9ba8b6;
+  --rumo-mist-300: #a3adb8;
+
+  --rumo-indigo-400: #7b8cff;
+  --rumo-indigo-300: #95a2ff;
+  --rumo-indigo-200: #a9b4ff;
+
+  --rumo-mint-300: #86e8ad;
+  --rumo-amber-300: #f0be4c;
+  --rumo-coral-400: #ec7a66;
+  --rumo-coral-700: #c4453a;
+  --rumo-sky-400: #62a9ea;
+  --rumo-violet-400: #a97cff;
+  --rumo-white: #ffffff;
+
+  /* ---------- Semantic colors ---------- */
+  --color-bg-canvas: var(--rumo-ink-950);
+  --color-bg-surface: var(--rumo-ink-900);
+  --color-bg-elevated: var(--rumo-ink-800);
+
+  --color-border-subtle: rgba(230, 236, 242, 0.09);
+  --color-border-strong: rgba(230, 236, 242, 0.2);
+
+  --color-text-primary: var(--rumo-mist-100);
+  --color-text-secondary: var(--rumo-mist-400);
+
+  --color-accent-solid: var(--rumo-indigo-400);
+  --color-accent-hover: var(--rumo-indigo-300);
+  --color-accent-foreground: var(--rumo-ink-950);
+  --color-accent-text: var(--rumo-indigo-200);
+  --color-accent-soft: rgba(123, 140, 255, 0.16);
+
+  --color-success: var(--rumo-mint-300);
+  --color-success-soft: rgba(134, 232, 173, 0.14);
+  --color-warning: var(--rumo-amber-300);
+  --color-warning-soft: rgba(240, 190, 76, 0.14);
+  --color-danger: var(--rumo-coral-400);
+  --color-danger-soft: rgba(236, 122, 102, 0.14);
+  --color-danger-solid: var(--rumo-coral-700);
+  --color-danger-foreground: var(--rumo-white);
+  --color-info: var(--rumo-sky-400);
+  --color-info-soft: rgba(98, 169, 234, 0.14);
+  --color-highlight: var(--rumo-violet-400);
+  --color-highlight-soft: rgba(169, 124, 255, 0.14);
+  --color-neutral: var(--rumo-mist-300);
+  --color-neutral-soft: rgba(163, 173, 184, 0.14);
+
+  /* Application status: always paired with a Lucide icon and a pt-BR label. */
+  --color-status-approved: var(--color-highlight);
+  --color-status-applied: var(--color-info);
+  --color-status-interview: var(--color-warning);
+  --color-status-offer: var(--color-success);
+  --color-status-rejected: var(--color-danger);
+  --color-status-discarded: var(--color-neutral);
+
+  /* Match score. A low score is not an error, so it is neutral, not danger. */
+  --color-score-high: var(--color-success);
+  --color-score-medium: var(--color-warning);
+  --color-score-low: var(--color-neutral);
+
+  /* Resume diff. */
+  --color-diff-added: var(--color-success);
+  --color-diff-added-soft: var(--color-success-soft);
+  --color-diff-removed: var(--color-danger);
+  --color-diff-removed-soft: var(--color-danger-soft);
+
+  /* ---------- Typography ---------- */
+  --font-display: "Lora", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace;
+
+  --font-size-xs: 0.75rem; /* 12px: captions, badges, table metadata */
+  --font-size-sm: 0.875rem; /* 14px: body, table cells */
+  --font-size-base: 1rem; /* 16px: card titles, inputs */
+  --font-size-lg: 1.125rem; /* 18px */
+  --font-size-xl: 1.25rem; /* 20px: h2 */
+  --font-size-2xl: 1.5rem; /* 24px: h1 on mobile */
+  --font-size-3xl: 1.875rem; /* 30px: h1 */
+  --font-size-display: 2.625rem; /* 42px: hero */
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.625;
+
+  /* ---------- Spacing (4/8px rhythm) ---------- */
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem; /* 8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem; /* 16px */
+  --space-6: 1.5rem; /* 24px */
+  --space-8: 2rem; /* 32px */
+  --space-12: 3rem; /* 48px */
+  --space-16: 4rem; /* 64px */
+
+  /* ---------- Sizes ---------- */
+  --size-row-compact: 2.25rem; /* 36px: dense table rows on desktop */
+  --size-touch-target: 2.75rem; /* 44px: minimum touch target on mobile */
+  --size-container-app: 90rem; /* 1440px: dashboard workspace */
+  --size-container-prose: 42rem; /* 672px: readable text measure */
+
+  /* ---------- Radii ---------- */
+  --radius-md: 0.5rem; /* inputs, buttons */
+  --radius-lg: 0.75rem; /* cards, banners */
+  --radius-xl: 1rem; /* dialogs, sheets */
+  --radius-full: 9999px; /* status pills, avatars */
+
+  /* ---------- Layers ---------- */
+  --z-sticky: 10;
+  --z-floating: 20;
+  --z-drawer: 30;
+  --z-modal: 40;
+  --z-toast: 50;
+
+  /* ---------- Motion ---------- */
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --focus-ring: 0 0 0 2px var(--color-bg-canvas), 0 0 0 4px var(--color-accent-text);
+}
