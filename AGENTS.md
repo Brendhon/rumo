@@ -17,9 +17,12 @@ Radar de vagas: coleta vagas de fontes públicas, compara com o perfil do usuár
 | `common/` | Modelo de domínio Java compartilhado por `api/` e `workers/` |
 | `infra/` | Terraform de todos os recursos da AWS |
 | `specs/` | Specs do Spec Kit (`spec.md`, `plan.md`, `tasks.md` por funcionalidade) |
+| `docs/plano.md` | Plano do projeto: produto, arquitetura, processo (harness), marcos e decisões. Leia antes de propor mudança de rumo |
+| `docs/marcos/` | Um arquivo por marco, com os passos (o marco 0 tem também a spec em `specs/001-marco-0-fundacao/`) |
 | `docs/adr/` | Decisões de arquitetura. Antes de contrariar uma, proponha um ADR novo que a substitua |
 | `docs/diagramas/` | Diagramas `.drawio` (skill `drawio`) |
 | `design/` | Protótipos de tela em HTML + CSS puro; fora do deploy e do CI |
+| `notas/` | **Privada, no `.gitignore`**: pendências pessoais, assinaturas, custos, registros das fases. Pode ler e atualizar; nunca versionar (`git add -f`), nunca copiar o conteúdo para arquivo versionado, issue ou PR |
 
 ## Regras do produto
 - **O Rumo nunca envia candidatura** nem preenche formulário de vaga por ninguém (ADR 0007). Ele prepara o material e entrega o link.
