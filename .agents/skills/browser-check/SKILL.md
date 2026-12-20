@@ -1,17 +1,17 @@
 ---
 name: browser-check
 description: >-
-  Confere no navegador as telas do Rumo tocadas por uma mudança (app Angular local ou protótipo em
-  design/): fluxo clicando, erros no console, acessibilidade, layout no celular e desempenho. Use
-  sempre que a mudança aparecer na tela, ou quando ele pedir para testar no navegador, tirar
-  captura ou conferir acessibilidade e responsividade.
+  Confere no navegador, pelo MCP chrome-devtools, as telas do Rumo tocadas por uma mudança (app
+  Angular local ou protótipo em design/): fluxo clicando, erros no console, acessibilidade, layout
+  no celular e desempenho. Use sempre que a mudança aparecer na tela, ou quando ele pedir para
+  testar no navegador, tirar captura ou conferir acessibilidade e responsividade.
 ---
 
 # Checagem no navegador
 
 ## Qual navegador
-1. O navegador embutido do Orca (CLI `orca`), quando a sessão roda no Orca: aba nova, sem fechar nem mexer nas abas dele.
-2. Senão, o MCP `chrome-devtools` (Chrome isolado, sem as sessões pessoais dele).
+1. **MCP `chrome-devtools`: o padrão.** Chrome isolado (perfil temporário, sem as sessões pessoais dele), com trace de desempenho, Lighthouse e emulação de dispositivo nativos. O Claude Code lê a configuração do `.mcp.json` da raiz; Codex e Antigravity não têm configuração de projeto, então o servidor precisa estar na configuração do usuário com os mesmos argumentos do `.mcp.json`.
+2. Sem ele, o navegador embutido do Orca (CLI `orca`): serve para ver a página, clicar e capturar, mas não tem trace nem Lighthouse; os passos 3 e 5 abaixo ficam como "não verificado". Aba nova, sem fechar nem mexer nas abas dele.
 3. Nenhum disponível: registre a checagem como **não verificada**, com o motivo. Nunca pule em silêncio.
 
 ## O que abrir
