@@ -59,6 +59,7 @@ Tudo no marco 0 é **tecnologia nova ou configuração sensível**: fazer pelo O
 | D2 | SonarQube Cloud: login com o GitHub, importar o repo, segredo `SONAR_TOKEN`, Quality Gate no código novo; excluir `design/` da análise (`sonar.exclusions`) | análise estática, Quality Gate |
 | D3 | CodeQL (Java e TypeScript) | análise de segurança |
 | D4 | Renovate: instalar o app; configuração mínima agrupando atualizações | dependências automatizadas |
+| D4b | Major do Renovate vira issue no Linear (`renovate-major.yml`), ligada ao PR; patch e minor com merge automático a partir da D6 (constituição 1.1.0) | dependências sem revisão semanal |
 | D5 | release-please + Conventional Commits | versão e changelog automáticos |
 | D6 | Proteção da `main`: PR obrigatório, checks obrigatórios, só squash, histórico linear, sem push direto (nem seu) | proteção de branch |
 
