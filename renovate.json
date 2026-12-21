@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Weekly grouped updates. Patch and minor will automerge once main requires checks (D6); majors never automerge and get the major label.",
+  "description": "Weekly grouped updates. Patch and minor automerge through GitHub auto-merge once every required check on main is green; majors never automerge and get the major label.",
   "extends": ["config:recommended", "helpers:pinGitHubActionDigests", ":semanticCommits"],
   "timezone": "America/Sao_Paulo",
   "schedule": ["before 6am on monday"],
@@ -18,19 +18,28 @@
       "description": "Front: one PR a week for all non-major npm updates.",
       "matchManagers": ["npm"],
       "matchUpdateTypes": ["minor", "patch"],
-      "groupName": "front non-major dependencies"
+      "groupName": "front non-major dependencies",
+      "automerge": true
     },
     {
       "description": "Java: one PR a week for all non-major Maven and Maven Wrapper updates.",
       "matchManagers": ["maven", "maven-wrapper"],
       "matchUpdateTypes": ["minor", "patch"],
-      "groupName": "java non-major dependencies"
+      "groupName": "java non-major dependencies",
+      "automerge": true
     },
     {
       "description": "CI: one PR a week for non-major GitHub Actions updates, SHA pins included.",
       "matchManagers": ["github-actions"],
       "matchUpdateTypes": ["minor", "patch", "digest", "pinDigest"],
-      "groupName": "github actions"
+      "groupName": "github actions",
+      "automerge": true
+    },
+    {
+      "description": "Security fixes: patch and minor automerge too; security majors fall under the next rule.",
+      "isVulnerabilityAlert": true,
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
     },
     {
       "description": "Majors: own PR, never automerged; the major label feeds the Linear issue workflow.",
