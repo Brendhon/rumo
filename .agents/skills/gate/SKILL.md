@@ -29,7 +29,7 @@ Use o `./mvnw`, não um `mvn` instalado: ele baixa a versão do Maven fixada em 
 Use `./mvnw clean verify` depois de renomear ou apagar classes ou recursos: o `verify` reaproveita `target/` e pode passar com arquivo que não existe mais.
 
 ### `front/`, de dentro de `front/`
-Os scripts do `package.json` são a fonte: rode os de teste (sem modo observação: `npm test -- --watch=false`, senão o Vitest fica esperando mudanças), lint (se existir) e build. O build de produção precisa passar, porque é ele que vai para o S3.
+Os scripts do `package.json` são a fonte: rode lint (`npm run lint`), teste (sem modo observação: `npm test -- --watch=false`, senão o Vitest fica esperando mudanças) e build. O build de produção precisa passar, porque é ele que vai para o S3.
 Mudou texto de interface: rode `npm run extract-i18n` e `npm run build:all`, que falha se faltar tradução em algum idioma.
 Mudou `front/src/styles/tokens.css`: rode também as verificações da skill [design-system](../design-system/SKILL.md).
 
