@@ -13,6 +13,7 @@ description: >-
 - Tipos: `feat`, `fix`, `refactor`, `docs`, `test`, `build`, `chore`, `ci`, `style`, `perf`. Use o tipo que a mudança é de fato, não `feat` para tudo: o release-please gera versão e changelog a partir dele.
 - Escopos: o nome da pasta de topo (`front`, `api`, `workers`, `common`, `infra`, `specs`, `docs`, `design`) ou `agents` para `AGENTS.md` e `.agents/`.
 - Issue do Linear: o Linear só liga um commit à issue se houver uma palavra mágica antes do id; o id sozinho não liga. Na última linha do corpo, antes da coautoria, escreva `Refs RUM-12` num commit intermediário (liga sem mudar o status) ou `Fixes RUM-12` no commit que conclui a issue (a move para Done quando chega na `main`). A descrição do PR leva `Fixes RUM-12` também, porque o merge é squash. Sem issue, sem linha; nunca invente um id.
+- Título do PR: também em Conventional Commits (`feat(front): ...`). No squash ele vira o commit da `main`, e é dele que o release-please tira a versão e o changelog; o check `pr-title` reprova título fora do padrão. `feat` sobe o minor, `fix` o patch, `!` ou `BREAKING CHANGE:` o major; `docs`, `ci`, `chore`, `test` e `build` não geram versão.
 - Termine a mensagem com a linha de coautoria do agente, quando o cliente pedir uma.
 
 ## Passos
