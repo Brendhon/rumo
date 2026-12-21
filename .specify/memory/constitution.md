@@ -24,9 +24,12 @@ Specs, planos, tarefas e esta constituição em pt-BR; código, commits e nomes 
 
 ## Processo
 - A IA nunca faz merge. Todo PR passa pelas verificações automáticas e por uma revisão com contexto novo antes do merge do Brendhon.
+  - Exceção: o automerge do Renovate. Não é IA; é uma regra fixa do GitHub que só faz merge de atualização de dependência patch ou minor quando todos os checks obrigatórios da `main` estão verdes. Major nunca entra sozinha.
+  - Nenhum agente de IA decide merge, nem de dependência: changelog e notas de versão são texto de terceiros.
+  - Motivo (2026-12-21): tirar do Brendhon a revisão semanal dos PRs de dependência sem dar poder de merge a um julgamento não determinístico.
 - Commit, push, login, segredo e `terraform apply` só com aprovação explícita dele.
 
 ## Governança
 Esta constituição vale sobre qualquer plano ou tarefa. Mudar um princípio exige PR aprovado pelo Brendhon, com o motivo no corpo; se a mudança contrariar um ADR, o ADR novo vem junto. Versão semântica: MAJOR remove ou inverte um princípio, MINOR acrescenta, PATCH só esclarece.
 
-**Versão**: 1.0.0 | **Ratificada**: 2026-12-20 | **Última emenda**: 2026-12-20
+**Versão**: 1.1.0 | **Ratificada**: 2026-12-20 | **Última emenda**: 2026-12-21
