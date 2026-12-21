@@ -61,7 +61,7 @@ Tudo no marco 0 é **tecnologia nova ou configuração sensível**: fazer pelo O
 | D4 | Renovate: instalar o app; configuração mínima agrupando atualizações | dependências automatizadas |
 | D4b | Major do Renovate vira issue no Linear (`renovate-major.yml`), ligada ao PR; patch e minor com merge automático a partir da D6 (constituição 1.1.0) | dependências sem revisão semanal |
 | D5 | release-please + Conventional Commits | versão e changelog automáticos |
-| D6 | Proteção da `main`: PR obrigatório, checks obrigatórios, só squash, histórico linear, sem push direto (nem seu) | proteção de branch |
+| D6 | Proteção da `main` (ruleset `main`, sem exceção, nem a sua): PR obrigatório com 0 aprovações (o GitHub não deixa aprovar o próprio PR), conversas resolvidas, só squash com o título do PR, histórico linear, sem force push nem exclusão. Checks obrigatórios amarrados ao app de origem: `java`, `front`, `design`, `sonar`, `pr-title` e `SonarCloud Code Analysis`; resultado do CodeQL sem alerta de segurança alto ou crítico. Branch atualizada antes do merge: desligado, para os PRs do Renovate não dispararem CI em cadeia. Auto-merge ligado: patch e minor do Renovate entram sozinhos; major continua manual (revisar na G3). Emergência: desativar o ruleset em Settings → Rules | proteção de branch |
 
 ## Fase E — Revisão por IA (você instala; agente configura)
 | # | Passo | O que aprende |
