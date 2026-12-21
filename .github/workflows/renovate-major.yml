@@ -1,0 +1,85 @@
+# Creates a Linear issue for each major dependency update opened by Renovate and links the PR to it
+# (link kind "closes": the PR merge moves the issue to Done). Majors never automerge (constitution 1.1.0).
+#
+# Safety: no checkout, so no code from the PR runs. Event data reaches the script only through env
+# and jq --arg, never interpolated into the shell. The issue text is fixed; changelogs and release
+# notes are third-party text and never go into the issue, because Linear issues can become agent prompts.
+name: Renovate major to Linear
+
+on:
+  pull_request:
+    types: [labeled]
+
+permissions: {}
+
+concurrency:
+  group: renovate-major-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  linear-issue:
+    if: >-
+      github.event.label.name == 'major' &&
+      github.event.pull_request.user.login == 'renovate[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      LINEAR_API_KEY: ${{ secrets.LINEAR_API_KEY }}
+      PR_URL: ${{ github.event.pull_request.html_url }}
+      PR_TITLE: ${{ github.event.pull_request.title }}
+      TEAM_KEY: RUM
+    steps:
+      - name: Create and link the Linear issue
+        run: |
+          set -euo pipefail
+
+          # POST a GraphQL request (JSON on stdin); fail on HTTP or GraphQL errors.
+          gql() {
+            local response
+            response=$(curl --silent --show-error --fail-with-body \
+              --header "Authorization: ${LINEAR_API_KEY}" \
+              --header "Content-Type: application/json" \
+              --data @- https://api.linear.app/graphql)
+            if jq -e '.errors' <<<"$response" >/dev/null; then
+              echo "::error::Linear API error: $(jq -c '[.errors[].message]' <<<"$response")" >&2
+              exit 1
+            fi
+            printf '%s' "$response"
+          }
+
+          # Already linked (label re-added, workflow re-run): do nothing.
+          existing=$(jq -n --arg url "$PR_URL" \
+            '{query: "query($url: String!) { attachmentsForURL(url: $url) { nodes { issue { identifier } } } }", variables: {url: $url}}' \
+            | gql | jq -r '.data.attachmentsForURL.nodes[0].issue.identifier // empty')
+          if [ -n "$existing" ]; then
+            echo "PR already linked to ${existing}; nothing to do."
+            exit 0
+          fi
+
+          team_id=$(jq -n --arg key "$TEAM_KEY" \
+            '{query: "query($key: String!) { teams(filter: {key: {eq: $key}}) { nodes { id } } }", variables: {key: $key}}' \
+            | gql | jq -r '.data.teams.nodes[0].id // empty')
+          if [ -z "$team_id" ]; then
+            echo "::error::Linear team ${TEAM_KEY} not found." >&2
+            exit 1
+          fi
+
+          title="Atualização major: ${PR_TITLE}"
+          description=$(printf '%s\n\n%s\n\n%s' \
+            "Atualização major aberta pelo Renovate. Major nunca tem merge automático; o merge é do Brendhon." \
+            "PR: ${PR_URL}" \
+            "Antes do merge: ler as notas de versão no PR, conferir o CI e planejar a migração se algo quebrar. Issue criada pelo workflow renovate-major.")
+
+          issue=$(jq -n --arg team "$team_id" --arg title "$title" --arg description "$description" \
+            '{query: "mutation($input: IssueCreateInput!) { issueCreate(input: $input) { success issue { id identifier } } }", variables: {input: {teamId: $team, title: $title, description: $description}}}' \
+            | gql)
+          issue_id=$(jq -r '.data.issueCreate.issue.id' <<<"$issue")
+          identifier=$(jq -r '.data.issueCreate.issue.identifier' <<<"$issue")
+          echo "Created ${identifier}; linking ${PR_URL}."
+
+          jq -n --arg issue "$issue_id" --arg url "$PR_URL" \
+            '{query: "mutation($issue: String!, $url: String!) { attachmentLinkGitHubPR(issueId: $issue, url: $url, linkKind: closes) { success } }", variables: {issue: $issue, url: $url}}' \
+            | gql >/dev/null
+
+          echo "Linked ${PR_URL} to ${identifier}."
