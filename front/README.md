@@ -7,7 +7,8 @@ Angular web app, deployed as a static site (S3 + CloudFront). Design system: [`d
 ```bash
 npm ci                          # install exactly what package-lock.json pins
 npm start                       # dev server on http://localhost:4200
-npm test -- --watch=false       # unit tests (Vitest, through ng test)
+npm run lint                    # ESLint (angular-eslint, template accessibility rules included)
+npm test -- --watch=false       # unit tests (Vitest, through ng test); add --coverage for coverage/rumo/lcov.info
 npm run build                   # production build, source language only (pt-BR), into dist/rumo/browser
 npm run build:all               # one build per language: dist/rumo/browser/pt-BR and /en
 npm run start:en                # dev server in English
