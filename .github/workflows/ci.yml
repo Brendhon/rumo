@@ -1,5 +1,5 @@
 # Deterministic checks for every pull request and for main.
-# Job names (java, front, design) become required checks on main: renaming one breaks the ruleset.
+# Job names (java, front, design, sonar) become required checks on main: renaming one breaks the ruleset.
 # Jobs always run (no path filters), so a required check never stays pending.
 name: CI
 
@@ -30,12 +30,6 @@ jobs:
           cache: maven
       - name: Build, test and coverage
         run: ./mvnw -B -ntp verify
-      - name: Upload coverage
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: coverage-java
-          path: '**/target/site/jacoco/jacoco.xml'
-          retention-days: 7
 
   front:
     runs-on: ubuntu-latest
@@ -78,3 +72,35 @@ jobs:
           node-version: '24'
       - name: Token contrast (WCAG AA and color blindness)
         run: node .agents/skills/design-system/scripts/check-contrast.cjs
+
+  # SonarQube Cloud: quality gate on new code, with Java (JaCoCo) and front (lcov) coverage.
+  # Rebuilds Java here instead of passing target/ between jobs; the front only hands over lcov.info.
+  # Skipped on pull requests from forks, which get no secrets.
+  sonar:
+    needs: front
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # full history: new-code detection and blame
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - name: Build, test and coverage
+        run: ./mvnw -B -ntp verify
+      - name: Download front coverage
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: coverage-front
+          path: front/coverage/rumo
+      - name: Make front coverage paths relative to the repo root
+        run: sed -i 's|^SF:|SF:front/|' front/coverage/rumo/lcov.info
+      - name: SonarQube Cloud scan
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
