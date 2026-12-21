@@ -181,7 +181,11 @@ Ideia → issue no Linear → spec no repo → implementação por um agente num
    | evals Promptfoo (gabarito: suas decisões aprovar/descartar) | muda prompt ou código de IA |
    | diagrama atualizado | muda infra ou eventos |
 7. **Detecção de drift agendada:** GitHub Actions diário (`schedule`) roda `terraform plan -refresh-only -detailed-exitcode -lock=false` com um papel OIDC somente leitura. Código de saída 2 (houve drift) → abre ou atualiza uma issue no Linear (triagem) e avisa no Telegram, só com a lista de recursos afetados (o repo é público: nunca publicar o plano inteiro nem em issue nem no log). Custo ~0.
-8. **Merge e deploy:** trunk-based, `main` protegida, squash, Conventional Commits, release-please. Deploy por GitHub Actions + OIDC; `terraform apply` com aprovação no ambiente de produção.
+8. **Merge e deploy:** trunk-based, `main` protegida, squash, Conventional Commits, release-please.
+   - **Dependências (Renovate), decidido em 2026-12-21:** PRs semanais agrupados por ecossistema (npm, Maven, actions), só versões publicadas há 3 dias ou mais, alerta de vulnerabilidade a qualquer hora.
+     - Patch e minor: automerge nativo do GitHub, ligado junto com a D6 (antes disso o merge não esperaria os checks). É uma regra determinística, não um agente; a regra "a IA nunca faz merge" continua valendo.
+     - Major: PR próprio com o rótulo `major`, nunca automático. Um workflow cria a issue no Linear e liga o PR a ela; o merge é seu.
+     - Nenhum agente decide merge lendo changelog: notas de versão são texto de terceiros (risco de injeção de prompt). Ideia para a fase E: um agente analisa a major e escreve o plano de migração na issue, sem merge. Deploy por GitHub Actions + OIDC; `terraform apply` com aprovação no ambiente de produção.
 9. **Documentação:** ADRs; diagramas como código (Mermaid no README; `.drawio.svg` para a visão AWS). Gerados pelo CI quando der: DER do Flyway (`tbls`), eventos do AsyncAPI.
 10. **Observação:** CloudWatch (retenção 7 dias), Langfuse para chamadas de IA, placar dos evals por execução, métricas do processo (PRs por agente, comentários de revisão aceitos, retrabalho), retrospectiva curta por marco.
 
