@@ -46,7 +46,7 @@ Tudo no marco 0 é **tecnologia nova ou configuração sensível**: fazer pelo O
 | # | Passo | O que aprende |
 |---|---|---|
 | C1 | Equipe `Rumo` (prefixo das issues, ex.: `RUM`), um projeto por marco. Ciclos desligados (decidido em 2026-12-20: projeto solo e sem prazo, o projeto do marco já organiza; dá para ligar depois) | projetos, triagem |
-| C2 | Integração com o GitHub: branch com o id da issue, PR move para In Progress, merge para Done. **Não** ligar a sincronização de issues do GitHub | automação de status |
+| C2 | Integração com o GitHub: branch com o id da issue, PR em rascunho move para In Progress, PR pronto para In Review, merge para Done. **Não** ligar a sincronização de issues do GitHub | automação de status |
 | C3 | Issues do marco 0: uma por passo deste arquivo (ou por fase) | quebrar trabalho em issues |
 | C4 | MCP do Linear no Claude Code, no Codex e no Antigravity (login pelo navegador, uma vez por agente) | MCP |
 | C5 | Worker local: pasta de trabalho restrita ao repo do Rumo; delegar **uma** issue trivial de teste (ex.: corrigir um texto do README) para validar que funciona no plano gratuito | delegação a agente |

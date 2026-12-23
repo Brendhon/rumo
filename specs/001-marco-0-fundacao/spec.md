@@ -22,7 +22,7 @@ O mantenedor abre uma issue pedindo para mudar um texto da página "em construç
 
 **Acceptance Scenarios**:
 
-1. **Given** uma issue aberta no planejamento, **When** o PR ligado a ela é aberto, **Then** a issue passa sozinha para "em andamento".
+1. **Given** uma issue aberta no planejamento, **When** o PR ligado a ela é aberto, **Then** a issue passa sozinha para "em andamento" se o PR for rascunho, ou para "em revisão" se já estiver pronto.
 2. **Given** um PR aberto, **When** as verificações rodam, **Then** build, testes, análise estática, análise de segurança, revisão por IA e, se mudar infraestrutura, a prévia e o custo estimado da infraestrutura aparecem no próprio PR.
 3. **Given** um PR com alguma verificação obrigatória falhando, **When** alguém tenta o merge, **Then** o merge é bloqueado.
 4. **Given** um PR verde e o merge feito pelo mantenedor, **When** o mantenedor aprova o ambiente de produção, **Then** a página pública mostra o texto novo e a issue passa para concluída.
@@ -85,7 +85,7 @@ Qualquer um dos três agentes abre o repositório, lê as mesmas instruções, s
 - **FR-007**: O deploy MUST usar credenciais temporárias por identidade federada; o papel de leitura (prévia e detecção de desvio) MUST ser separado do papel de escrita, e o de escrita MUST valer só para o ambiente de produção deste repositório, com aprovação do mantenedor.
 - **FR-008**: A página "Rumo — em construção" MUST ser servida por HTTPS, por uma CDN, a partir de armazenamento privado.
 - **FR-009**: Uma verificação diária MUST detectar desvio entre a infraestrutura real e o código e, havendo desvio, abrir ou atualizar uma issue com a lista de recursos afetados.
-- **FR-010**: Issues de planejamento MUST mudar de status sozinhas pelo ciclo do PR (aberto → em andamento, merge → concluída); issues do GitHub MUST NOT ser sincronizadas para o planejamento.
+- **FR-010**: Issues de planejamento MUST mudar de status sozinhas pelo ciclo do PR (rascunho → em andamento, aberto e pronto → em revisão, merge → concluída); issues do GitHub MUST NOT ser sincronizadas para o planejamento.
 - **FR-011**: Nenhum segredo MUST aparecer em arquivo versionado, log, issue ou PR.
 - **FR-012**: Os orçamentos e alertas de custo da conta MUST estar no código, com os limiares definidos na criação deles.
 - **FR-013**: Specs MUST ser versionadas no repositório e utilizáveis pelos três agentes.
@@ -134,3 +134,4 @@ Qualquer um dos três agentes abre o repositório, lê as mesmas instruções, s
 ### Session 2026-12-22
 
 - Q: Quem faz a revisão por IA no marco 0, e quando ela roda? → A: Só a GitHub Action do Claude Code; o CodeRabbit fica adiado até a retrospectiva (G3). Roda uma vez quando o PR do mantenedor fica pronto e, depois de novos commits, só quando ele pede com o rótulo `review`. Continua sem bloquear o merge.
+- Q: Que evento do PR move a issue para cada status? → A: Rascunho → em andamento; aberto e pronto → em revisão; merge → concluída. PR pronto já significa esperando revisão, e o planejamento não reagiu à revisão feita pelo bot.
