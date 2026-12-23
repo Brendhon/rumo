@@ -5,7 +5,7 @@ Plano geral: `docs/plano.md`. Spec: `specs/001-marco-0-fundacao/`. Detalhado em 
 **Objetivo:** montar o chão do projeto, sem nenhuma funcionalidade ainda: conta AWS segura, repositório, harness (Linear, Spec Kit, agentes, revisão), CI, Terraform e deploy por OIDC.
 
 **Critério de pronto (a prova do marco):** uma página estática "Rumo — em construção" no ar pelo CloudFront, e **uma mudança de texto nela percorre o fluxo inteiro sozinha**:
-issue no Linear → branch → PR → CI verde (testes, Sonar, CodeQL, `terraform plan`, Infracost) → revisão do Claude e do CodeRabbit → seu merge → deploy por OIDC → página atualizada → issue em Done. A detecção de drift roda verde no dia seguinte.
+issue no Linear → branch → PR → CI verde (testes, Sonar, CodeQL, `terraform plan`, Infracost) → revisão do Claude → seu merge → deploy por OIDC → página atualizada → issue em Done. A detecção de drift roda verde no dia seguinte.
 
 Tudo no marco 0 é **tecnologia nova ou configuração sensível**: fazer pelo Orca/terminal, acompanhando, nunca delegado pelo worker do Linear.
 
@@ -46,7 +46,7 @@ Tudo no marco 0 é **tecnologia nova ou configuração sensível**: fazer pelo O
 | # | Passo | O que aprende |
 |---|---|---|
 | C1 | Equipe `Rumo` (prefixo das issues, ex.: `RUM`), um projeto por marco. Ciclos desligados (decidido em 2026-12-20: projeto solo e sem prazo, o projeto do marco já organiza; dá para ligar depois) | projetos, triagem |
-| C2 | Integração com o GitHub: branch com o id da issue, PR move para In Progress, merge para Done. **Não** ligar a sincronização de issues do GitHub | automação de status |
+| C2 | Integração com o GitHub: branch com o id da issue, PR em rascunho move para In Progress, PR pronto para In Review, merge para Done. **Não** ligar a sincronização de issues do GitHub | automação de status |
 | C3 | Issues do marco 0: uma por passo deste arquivo (ou por fase) | quebrar trabalho em issues |
 | C4 | MCP do Linear no Claude Code, no Codex e no Antigravity (login pelo navegador, uma vez por agente) | MCP |
 | C5 | Worker local: pasta de trabalho restrita ao repo do Rumo; delegar **uma** issue trivial de teste (ex.: corrigir um texto do README) para validar que funciona no plano gratuito | delegação a agente |
@@ -66,7 +66,7 @@ Tudo no marco 0 é **tecnologia nova ou configuração sensível**: fazer pelo O
 ## Fase E — Revisão por IA (você instala; agente configura)
 | # | Passo | O que aprende |
 |---|---|---|
-| E1 | CodeRabbit: instalar o app só neste repo; `.coderabbit.yaml` em pt-BR, apontando para o `AGENTS.md` | revisão automatizada |
+| E1 | **Adiado em 2026-12-22, reavaliar na G3.** CodeRabbit: instalar o app só neste repo; `.coderabbit.yaml` em pt-BR, apontando para o `AGENTS.md` | revisão automatizada |
 | E2 | Claude: `/install-github-app` ou manual (`claude setup-token` → segredo `CLAUDE_CODE_OAUTH_TOKEN`). Workflow só em PRs do dono, fora de rascunho, nunca `pull_request_target`, permissões mínimas, prompt contra `AGENTS.md` e specs. Lembrete para renovar o token antes de 1 ano | segurança de Actions com IA |
 
 ## Fase F — Terraform e OIDC (o coração do marco)
