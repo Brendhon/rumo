@@ -1,0 +1,49 @@
+# AI review of the owner's pull requests, with a fresh context. It only comments: it is not a
+# required check, and it cannot edit files, push, approve or merge.
+# Runs once when a PR is ready. To review again after new commits, add the `review` label.
+name: Claude review
+
+on:
+  # Never pull_request_target: it would expose the secrets to code from the pull request.
+  pull_request:
+    types: [opened, reopened, ready_for_review, labeled]
+
+permissions: {}
+
+# Other labels get their own group, so adding one does not cancel a running review.
+concurrency:
+  group: claude-review-${{ github.event.pull_request.number }}-${{ github.event.label.name || 'review' }}
+  cancel-in-progress: true
+
+jobs:
+  claude-review:
+    # Only the owner's PRs from this repo: skips forks, Renovate and release-please.
+    if: >-
+      github.event.pull_request.author_association == 'OWNER' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      !github.event.pull_request.draft &&
+      (github.event.action != 'labeled' || github.event.label.name == 'review')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # The job token is enough to comment, so the Claude GitHub App is not needed.
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          claude_args: |
+            --model sonnet
+            --max-turns 30
+            --allowedTools "Read,Glob,Grep,mcp__github_inline_comment__create_inline_comment,Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*),Bash(gh api repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/comments:*)"
+            --disallowedTools "Edit,Write,NotebookEdit,WebFetch,WebSearch"
+          # The review rules live in the skill, shared with local reviews by any agent.
+          prompt: |
+            Revise o PR #${{ github.event.pull_request.number }} do repositório ${{ github.repository }}.
+            Leia `.agents/skills/review-pr/SKILL.md` e siga o roteiro no modo GitHub Actions.
