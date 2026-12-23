@@ -56,7 +56,42 @@ Não existe nível abaixo: o que seria "detalhe" não é publicado.
 Em pt-BR, direto, sem elogios. Por achado: a gravidade, o que quebra, em que situação e a correção sugerida.
 
 - **Numa conversa:** responda só no chat, com `arquivo:linha`, do mais grave ao menos grave. Só publique no PR se ele pedir.
-- **No GitHub Actions:** um comentário na linha por achado e, no fim, um único comentário geral com `gh pr comment`, de até 5 linhas, com o que foi conferido e o número de achados por gravidade.
+- **No GitHub Actions:** um comentário na linha por achado e, por último, o resumo com `gh pr review <n> --comment --body '...'`. O resumo é uma revisão formal, e não um `gh pr comment`, porque só revisão move a issue para In Review no Linear.
+
+Texto elegante é texto limpo: frases completas e curtas, um assunto por parágrafo, sem jargão que o código não use. Os únicos emojis são os dos modelos.
+
+### Modelo do comentário na linha
+```markdown
+**🔴 Título que diz o problema em até dez palavras**
+
+O que está errado e por quê, em uma ou duas frases.
+
+**Quando falha:** a entrada ou situação concreta → o resultado errado.
+
+**Correção:** o que mudar. Use um bloco `suggestion` só se aplicá-lo resolver o problema inteiro.
+```
+
+### Modelo do resumo
+```markdown
+## 🧭 Revisão · rodada N
+
+> Uma frase com a conclusão: o que precisa mudar antes do merge, ou que nada impede.
+
+| 🔴 Corrigir antes do merge | 🟠 Vale corrigir |
+|:-:|:-:|
+| 0 | 0 |
+
+**O que muda:** o efeito do PR em uma ou duas frases, com as suas palavras.
+
+**Achados**
+- 🔴 `caminho/arquivo:linha`: o título do achado
+
+**O que conferi**
+- o que foi verificado e em quais arquivos
+
+<sub>Para revisar de novo, use o rótulo `review`. Reaja com 👍 ou 👎 em cada achado para calibrar a revisão.</sub>
+```
+Sem achados, tire a seção Achados. Da segunda rodada em diante, acrescente **Rodada anterior**, com o que foi corrigido e o que continua aberto. Em "O que conferi" entra só arquivo que você abriu nesta revisão.
 
 ## Nunca
 - Aprovar o PR, fazer merge, commit ou push.
