@@ -14,7 +14,7 @@ Atores: **o mantenedor** (o Brendhon, única pessoa que aprova e faz merge; a ú
 
 ### User Story 1 - Uma mudança percorre o fluxo inteiro sozinha (Priority: P1)
 
-O mantenedor abre uma issue pedindo para mudar um texto da página "em construção". Um agente cria a branch e o PR; as verificações automáticas e os revisores de IA rodam; o mantenedor faz o merge; o deploy acontece sem passo manual além da aprovação do ambiente de produção; a página muda no ar e a issue vai para concluída.
+O mantenedor abre uma issue pedindo para mudar um texto da página "em construção". Um agente cria a branch e o PR; as verificações automáticas e a revisão por IA rodam; o mantenedor faz o merge; o deploy acontece sem passo manual além da aprovação do ambiente de produção; a página muda no ar e a issue vai para concluída.
 
 **Why this priority**: é o critério de pronto do marco. Prova que todas as peças (planejamento, repositório, verificações, revisão, infraestrutura, deploy) funcionam juntas.
 
@@ -63,7 +63,8 @@ Qualquer um dos três agentes abre o repositório, lê as mesmas instruções, s
 
 ### Edge Cases
 
-- Um revisor de IA fica sem cota ou fora do ar: o merge continua possível. Só as verificações determinísticas (build, testes, análise estática e de segurança) são obrigatórias; a revisão por IA roda em todo PR, mas não bloqueia.
+- O revisor de IA fica sem cota ou fora do ar: o merge continua possível. Só as verificações determinísticas (build, testes, análise estática e de segurança) são obrigatórias; a revisão por IA roda em todo PR do mantenedor (FR-004), mas não bloqueia.
+- O PR recebe novos commits depois de revisado: a revisão não roda de novo sozinha; o mantenedor pede outra quando a mudança justificar.
 - O deploy falha depois do merge: a página continua na versão anterior, e a falha aparece no workflow e na issue.
 - A detecção de desvio falha por erro (credencial, rede), e não por desvio: ela não pode ser confundida com "houve desvio" nem com "tudo certo".
 - Alguém de fora abre uma issue ou um PR no repositório público: isso nunca vira tarefa de agente nem dispara workflow com segredos.
@@ -78,7 +79,7 @@ Qualquer um dos três agentes abre o repositório, lê as mesmas instruções, s
 - **FR-001**: O repositório MUST ser público, com licença MIT, estrutura de monorepo e um arquivo único de instruções para agentes.
 - **FR-002**: Toda mudança proposta (PR) MUST rodar build, testes e cobertura do back-end e do front-end, além de análise estática e análise de segurança, com o resultado no próprio PR.
 - **FR-003**: PR que muda infraestrutura MUST mostrar a prévia da mudança e o custo estimado, sem publicar valores ou identificadores da conta.
-- **FR-004**: Todo PR do mantenedor MUST receber revisão por IA com contexto novo, revisando contra as instruções do projeto e as specs; a IA MUST NOT fazer merge nem aprovar o próprio trabalho.
+- **FR-004**: Todo PR do mantenedor MUST receber revisão por IA com contexto novo, revisando contra as instruções do projeto e as specs. A revisão MUST rodar uma vez, quando o PR fica pronto (fora de rascunho), e de novo só a pedido do mantenedor. A IA MUST NOT fazer merge nem aprovar o próprio trabalho.
 - **FR-005**: A branch principal MUST aceitar mudanças só por PR com as verificações determinísticas verdes (a revisão por IA não é obrigatória), merge por squash e histórico linear, sem push direto de ninguém. O merge é do mantenedor; a única exceção é a atualização de dependência patch ou minor aberta pela automação de dependências, que entra por merge automático nativo da plataforma só com todas as verificações obrigatórias verdes. Nenhum agente de IA faz merge.
 - **FR-006**: Toda a infraestrutura MUST estar em código, com o estado remoto versionado, criptografado, sem acesso público e com trava contra execuções simultâneas.
 - **FR-007**: O deploy MUST usar credenciais temporárias por identidade federada; o papel de leitura (prévia e detecção de desvio) MUST ser separado do papel de escrita, e o de escrita MUST valer só para o ambiente de produção deste repositório, com aprovação do mantenedor.
@@ -114,10 +115,11 @@ Qualquer um dos três agentes abre o repositório, lê as mesmas instruções, s
 ## Assumptions
 
 - O mantenedor é a única pessoa que aprova, faz merge e escreve issues no planejamento. Exceções, ambas automações determinísticas: o merge automático de dependências patch e minor (FR-005) e a issue de atualização major (FR-015).
-- Ferramentas, conforme o plano do projeto: GitHub (repositório, Actions, OIDC), Linear gratuito (planejamento), GitHub Spec Kit (specs), SonarQube Cloud, CodeQL, Renovate, release-please, CodeRabbit e a GitHub Action do Claude Code (revisão), Terraform, Infracost, AWS em us-east-1 (S3, CloudFront, IAM, Budgets).
+- Ferramentas, conforme o plano do projeto: GitHub (repositório, Actions, OIDC), Linear gratuito (planejamento), GitHub Spec Kit (specs), SonarQube Cloud, CodeQL, Renovate, release-please, a GitHub Action do Claude Code (revisão), Terraform, Infracost, AWS em us-east-1 (S3, CloudFront, IAM, Budgets).
+- A revisão por IA usa um revisor só, o Claude Code. Um segundo revisor (CodeRabbit) fica adiado e será reavaliado na retrospectiva do marco (G3).
 - A conta da AWS já está protegida (MFA no root sem chave de acesso, usuário IAM com MFA, CLI com credencial temporária, orçamentos e alertas criados, região us-east-1): fase A, concluída em 2026-12-20.
 - Fora do escopo: qualquer funcionalidade do produto (coleta, avaliação, login), domínio próprio e o aviso de desvio pelo Telegram (até o bot existir, só a issue).
-- Os limites dos planos gratuitos (Linear, SonarQube Cloud, CodeRabbit, AWS) bastam para um mantenedor; se um deles bloquear o fluxo, a decisão volta para o mantenedor.
+- Os limites dos planos gratuitos (Linear, SonarQube Cloud, AWS) e a cota da assinatura do Claude bastam para um mantenedor; se um deles bloquear o fluxo, a decisão volta para o mantenedor.
 
 ## Clarifications
 
@@ -128,3 +130,7 @@ Qualquer um dos três agentes abre o repositório, lê as mesmas instruções, s
 ### Session 2026-12-21
 
 - Q: Atualizações de dependência podem entrar sem o merge do mantenedor? → A: Só patch e minor, abertas pelo Renovate, pelo auto-merge nativo do GitHub e com todas as verificações obrigatórias verdes. Major abre PR com o rótulo major, nunca tem merge automático e gera uma issue no Linear ligada ao PR. Nenhum agente de IA faz merge (constituição 1.1.0).
+
+### Session 2026-12-22
+
+- Q: Quem faz a revisão por IA no marco 0, e quando ela roda? → A: Só a GitHub Action do Claude Code; o CodeRabbit fica adiado até a retrospectiva (G3). Roda uma vez quando o PR do mantenedor fica pronto e, depois de novos commits, só quando ele pede com o rótulo `review`. Continua sem bloquear o merge.
