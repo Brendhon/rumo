@@ -56,7 +56,7 @@ Não existe nível abaixo: o que seria "detalhe" não é publicado.
 Em pt-BR, direto, sem elogios. Por achado: a gravidade, o que quebra, em que situação e a correção sugerida.
 
 - **Numa conversa:** responda só no chat, com `arquivo:linha`, do mais grave ao menos grave. Só publique no PR se ele pedir.
-- **No GitHub Actions:** um comentário na linha por achado e, por último, o resumo com `gh pr review <n> --comment --body '...'`. O resumo é uma revisão formal, e não um `gh pr comment`, porque só revisão move a issue para In Review no Linear.
+- **No GitHub Actions:** um comentário na linha por achado e, por último, o resumo com `gh pr review <n> --comment --body '...'`. O resumo é uma revisão formal, e não um `gh pr comment`, para aparecer entre as revisões do PR.
 
 Texto elegante é texto limpo: frases completas e curtas, um assunto por parágrafo, sem jargão que o código não use. Os únicos emojis são os dos modelos.
 
